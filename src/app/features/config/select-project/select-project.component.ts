@@ -72,7 +72,14 @@ export class SelectProjectComponent
   private _prevValue: string[] = [];
 
   // Use a manual signal to bridge formControl.valueChanges
-  val = signal<string[]>([]);
+  val = signal<string | string[]>([]);
+
+  selectedProject = computed(() => {
+    const val = this.val();
+    return !this.to.multiple && typeof val === 'string'
+      ? this.projects().find((project) => project.id === val)
+      : undefined;
+  });
 
   triggerLabel = computed(() => {
     const val = this.val();
